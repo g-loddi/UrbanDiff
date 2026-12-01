@@ -1,0 +1,244 @@
+{
+  "common_config": {
+    "sequence_length": 96,
+    "in_channels": 4,
+    "timesteps": 50,
+    "condition_dropout": 0.1,
+    "prediction_type": "v_prediction",
+    "disable_side_conditioning": true
+  },
+  "model_configs": {
+    "urbandiff_3d1d": {
+      "image_size": 16,
+      "batch_size": 32,
+      "cond_projection_variant": "no_bottleneck",
+      "residual_channels": 128,
+      "residual_layers": 10,
+      "dilation_cycle_length": 5
+    }
+  },
+  "training_config": {
+    "learning_rate": 0.0002,
+    "weight_decay": 0.0001,
+    "log_freq": 1,
+    "early_stopping_monitor": "val_rmse",
+    "early_stopping_patience": 100,
+    "early_stopping_min_delta": 0.0,
+    "early_stopping_min_epoch": 50
+  },
+  "validation_config": {
+    "n_batches": 32,
+    "val_every": 5,
+    "val_rmse_n_batches": 32,
+    "val_rmse_every": 5,
+    "val_distr_n_batches": 8,
+    "val_distr_every": 20,
+    "val_distr_samples": 28,
+    "val_distr_n_cells": 10000
+  },
+  "metrics_config": {
+    "real_root": "data/real_data_by_service_20cities",
+    "results_root": "run",
+    "n_cells_eval": 500,
+    "group_by_weekend": false,
+    "dtw_window": 2,
+    "psd_remove_dc": true,
+    "n_cells_nemd": 100,
+    "nemd_n_pairs": 10,
+    "nemd_timesteps": [
+      "t00",
+      "t24",
+      "t48",
+      "t72"
+    ],
+    "autocorr_n_samples": 1000,
+    "autocorr_sample_seed": 42,
+    "ts2vec_fid_enabled": true,
+    "ts2vec_cell_encoder_dir": "checkpoints/ts2vec/cell_d16/epochs/epoch_14",
+    "ts2vec_pooled_encoder_dir": "checkpoints/ts2vec/pooled_d320/epochs/epoch_20",
+    "ts2vec_cov_epsilon": 1e-06,
+    "ts2vec_encode_batch_size": 1024,
+    "tstr_enabled": false,
+    "utility_split_seed": 42,
+    "utility_train_cell_fraction": 0.8,
+    "utility_train_cells": 2000,
+    "utility_test_cells": 1000,
+    "utility_missing_cell_threshold": 0.01,
+    "utility_cache_root": "results/utility_cache",
+    "test_plot_n_cells": 10,
+    "test_n_heatmaps_per_split": 10,
+    "wandb_max_images": 16
+  },
+  "appshot_config": {
+    "training": {
+      "epochs": 80,
+      "batch_size": 32,
+      "time_steps": 96,
+      "seed": 42,
+      "log_freq": 10,
+      "l1_only_epochs": 25,
+      "early_stopping_patience": 100,
+      "early_stopping_min_delta": 0.0,
+      "early_stopping_min_epoch": 50,
+      "early_stopping_monitor": "val_l1"
+    },
+    "model": {
+      "noise_dim": 256,
+      "gen_channels": 128,
+      "disc_channels": 4,
+      "lambda_l1": 0.5,
+      "cond_dropout": 0.02
+    },
+    "optimizer": {
+      "learning_rate": 0.0002,
+      "d_learning_rate": 5e-05,
+      "d_update_freq": 3,
+      "label_smoothing": 0.1,
+      "betas": [
+        0.5,
+        0.999
+      ]
+    },
+    "data": {
+      "data_root": "data/zarr_data_28days_20cities",
+      "test_data_root": "data/zarr_data_28days_20cities",
+      "scaling": "minmax",
+      "log_transform": true,
+      "n_workers": 0,
+      "drop_superficie_id": true,
+      "patch_size": 16,
+      "stride": 12
+    },
+    "runtime": {
+      "output_dir": "run/appshot_gan",
+      "device": "cuda",
+      "enable_wandb": false
+    }
+  },
+  "dataset_config": {
+    "data_root": "data/zarr_data_28days_20cities",
+    "test_data_root": "data/zarr_data_28days_20cities",
+    "insee_root": "data/insee_data",
+    "scaling": "minmax",
+    "log_transform": true,
+    "drop_superficie_id": true,
+    "patch_size": 16,
+    "stride": 12,
+    "city_dims": {
+      "Bordeaux": [
+        334,
+        342
+      ],
+      "Clermont-Ferrand": [
+        208,
+        268
+      ],
+      "Dijon": [
+        195,
+        234
+      ],
+      "Grenoble": [
+        409,
+        251
+      ],
+      "Lille": [
+        330,
+        342
+      ],
+      "Lyon": [
+        426,
+        287
+      ],
+      "Mans": [
+        228,
+        246
+      ],
+      "Marseille": [
+        211,
+        210
+      ],
+      "Metz": [
+        226,
+        269
+      ],
+      "Montpellier": [
+        334,
+        327
+      ],
+      "Nancy": [
+        151,
+        165
+      ],
+      "Nantes": [
+        277,
+        425
+      ],
+      "Nice": [
+        150,
+        214
+      ],
+      "Orleans": [
+        282,
+        256
+      ],
+      "Paris": [
+        409,
+        346
+      ],
+      "Rennes": [
+        423,
+        370
+      ],
+      "Saint-Etienne": [
+        305,
+        501
+      ],
+      "Strasbourg": [
+        296,
+        258
+      ],
+      "Toulouse": [
+        280,
+        347
+      ],
+      "Tours": [
+        251,
+        270
+      ]
+    }
+  },
+  "runtime_config": {
+    "n_workers": 12,
+    "pin_memory": true,
+    "epochs": 80
+  },
+  "run_config": {
+    "split_cities": [
+      "Bordeaux",
+      "Grenoble",
+      "Lille",
+      "Lyon",
+      "Marseille",
+      "Montpellier",
+      "Nantes",
+      "Nice",
+      "Strasbourg",
+      "Toulouse"
+    ],
+    "val_cities": [
+      "Clermont-Ferrand",
+      "Dijon",
+      "Mans",
+      "Metz",
+      "Nancy",
+      "Orleans",
+      "Paris",
+      "Rennes",
+      "Saint-Etienne",
+      "Tours"
+    ],
+    "train_val_ratio": 1.0,
+    "train_val_cap_per_city": 2100,
+    "val_cap_per_city": 500
+  }
+}

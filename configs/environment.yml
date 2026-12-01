@@ -1,0 +1,27 @@
+name: urbandiff-paper
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pytorch>=2.3
+  - torchvision>=0.18
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - scikit-image
+  - matplotlib
+  - pyarrow
+  - zarr
+  - numcodecs
+  - tqdm
+  - pyyaml
+  - geopandas
+  - shapely
+  - einops
+  - pip
+  - pip:
+      - wandb
+      - ts2vec==0.1

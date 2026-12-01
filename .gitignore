@@ -1,0 +1,33 @@
+# OS/editor
+.DS_Store
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local data and generated artifacts
+data/
+run/
+runs/
+results/
+checkpoints/
+wandb/
+logs/
+*.log
+
+# Model weights
+*.pth
+*.pt
+*.ckpt
+
+# Paper/build byproducts
+*.aux
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+
+# OpenDiff generated artifacts
+opendiff/**/save/
+opendiff/**/wandb/
